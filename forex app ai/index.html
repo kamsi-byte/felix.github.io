@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>KC Trades — Bot 3.0</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="neon-bg"></div>
+
+  <main id="root">
+    <section id="loginScreen" class="panel center">
+      <h1>KC Trades</h1>
+      <p>Enter passcode</p>
+      <input id="passcode" type="password" inputmode="numeric" placeholder="Passcode" />
+      <button id="loginBtn">Unlock</button>
+      <p id="loginMsg" class="error"></p>
+      <small class="muted">Passcode only. Keep this device private.</small>
+    </section>
+
+    <section id="appScreen" class="panel" style="display:none">
+      <header class="app-header">
+        <h2>KC Trades — AI Market Analyzer</h2>
+        <div class="status" id="status">Idle</div>
+        <button id="logoutBtn" class="small">Logout</button>
+      </header>
+
+      <section class="controls">
+        <div>
+          <label>Account (USD)</label>
+          <input id="acctBalance" type="number" value="1000" />
+        </div>
+        <div>
+          <label>Risk % per trade</label>
+          <input id="riskPct" type="number" step="0.01" value="0.01" />
+        </div>
+        <div>
+          <label>Auto-send to Telegram</label>
+          <select id="autoSend">
+            <option value="off">Off</option>
+            <option value="on">On (client-side send)</option>
+          </select>
+        </div>
+        <div class="muted small">Replace the keys in app.js: *TWELVEDATA_API*, *FINNHUB_API*, *TOKEN*, *chatid*</div>
+      </section>
+
+      <section id="overview" class="grid"></section>
+
+      <section id="signalsArea">
+        <h3>Live Analysis & Signals</h3>
+        <div id="pairsList" class="list"></div>
+      </section>
+    </section>
+  </main>
+
+<script src="app.js"></script>
+</body>
+</html>

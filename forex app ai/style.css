@@ -1,0 +1,51 @@
+:root{
+  --bg:#06060a;
+  --neon-1: #00f6e6;
+  --neon-2: #8a2be2;
+  --card-bg: rgba(0,0,0,0.6);
+  --text: #e6ffff;
+  --muted: #9fd8d8;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);font-family:Inter,system-ui,Arial;}
+.neon-bg{
+  position:fixed;inset: -40%;z-index:-1;
+  background: radial-gradient(circle at 10% 20%, rgba(0,246,230,0.08), transparent 6%),
+              radial-gradient(circle at 85% 80%, rgba(138,43,226,0.06), transparent 6%),
+              linear-gradient(90deg, rgba(3,7,18,1), rgba(12,8,25,1));
+  filter: blur(80px);
+  animation: float 18s linear infinite;
+}
+@keyframes float{0%{transform:translate(-10%,-10%)}50%{transform:translate(12%,12%)}100%{transform:translate(-10%,-10%)}}
+
+#root{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
+.panel{width:100%;max-width:1100px;background:transparent;padding:18px;border-radius:12px;color:var(--text)}
+.center{text-align:center}
+
+input[type="password"], input[type="number"], input[type="text"]{
+  width:100%;padding:12px;border-radius:8px;border:0;background:rgba(255,255,255,0.03);color:var(--text);
+  margin:8px 0; outline: none; box-shadow: 0 0 20px rgba(0,0,0,0.3) inset;
+}
+button{padding:10px 14px;border-radius:10px;border:0;background:var(--neon-1);color:#000;font-weight:700;cursor:pointer}
+button.small{padding:6px 8px;font-size:13px}
+
+.app-header{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.status{font-size:13px;color:var(--muted)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.controls > div{flex:1;min-width:150px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.card{background:var(--card-bg);padding:12px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.6);border:1px solid rgba(0,255,230,0.06)}
+.list{display:flex;flex-direction:column;gap:10px}
+
+.signal-card{background:linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.45));border-radius:10px;padding:12px;border:1px solid rgba(0,255,230,0.08);box-shadow:0 0 20px rgba(0,255,230,0.04)}
+.signal-title{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.badge{padding:6px 8px;border-radius:8px;background:rgba(0,0,0,0.4);font-weight:700}
+.small{font-size:12px}
+.muted{color:var(--muted)}
+.error{color:#ff5c5c}
+
+@media(max-width:640px){
+  .controls{flex-direction:column}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+}
